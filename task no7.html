@@ -82,7 +82,7 @@
       background: #fd79a8;
       animation: rotateBox 3s linear infinite;
     } 
-    .square{
+    .scale{
       width: 100px;
       height: 100px;
       background: #55efc4;
@@ -97,15 +97,15 @@
       }
     }
 
-    @keyframes squareBox {
+    @keyframes scaleBox {
       0% {
-        transform: square(1);
+        transform: scale(1);
       }
       50% {
-        transform: square(1.2);
+        transform: scale(1.2);
       }
       100% {
-        transform: square(1);
+        transform: scale(1);
       }
     }
     /* media queries */
@@ -178,7 +178,7 @@
            <!-- animation section -->
             <section class="animation-sec">
             <div class="rotate"></div>
-            <div class="square"></div>
+            <div class="scale"></div>
             </section>
     
 <!-- Code injected by live-server -->
