@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!-- saved from url=(0049)http://127.0.0.1:5500/class%20no%202/contact.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task no7</title>
+    <style>
+        header{
+            height: 80px;
+      background: lightcoral;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      border-radius: 20px;
+      margin-top: 30px;
+        }
+        .main{
+          height: calc(100vh - 80px); 
+      padding: 20px;
+      overflow-y: auto;
+        }
+        .flex-sec{   
+        background: white;
+      padding: 20px;
+      margin-bottom: 30px;
+        }
+      .flex-container{
+        display: flex;
+        gap: 20px;
+      }  
+      .flex-box{
+         flex: 1;
+      background: #dfe6e9;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      }
+      .grid-sec{
+        background-color: white;
+        padding: 20px;
+      }
+      .grid-container{
+        display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      }
+      .grid-box{
+         background: #ffeaa7;
+      padding: 30px;
+      text-align: center;
+      border-radius: 10px;
+      }
+      .calc-box{
+        width: calc(100% - 40px);
+      height: 120px;
+      background: #74b9ff;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      }
+    #calc{
+      position: relative;
+      bottom: 150px;
+      left: 30px;
+    }
+    .animation-sec{
+      background: white;
+      padding: 20px;
+      margin-bottom: 30px;
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+    }
+    .rotate{
+      width: 100px;
+      height: 100px;
+      background: #fd79a8;
+      animation: rotateBox 3s linear infinite;
+    } 
+    .square{
+      width: 100px;
+      height: 100px;
+      background: #55efc4;
+      animation: scaleBox 2s ease-in-out infinite;
+    }
+      @keyframes rotateBox {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes squareBox {
+      0% {
+        transform: square(1);
+      }
+      50% {
+        transform: square(1.2);
+      }
+      100% {
+        transform: square(1);
+      }
+    }
+    /* media queries */
+    
+    /* Tablet */
+    @media (max-width: 992px) {
+      .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .flex-container {
+        flex-direction: column;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 576px) {
+      header {
+        font-size: 18px;
+      }
+
+      .grid-container {
+        grid-template-columns: 1fr;
+      }
+
+      .animation-section {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+    </style>
+</head>
+<body>
+    <header>CSS Demo Project</header>
+    <div class="main">
+        <!-- flex section -->
+         <section>
+            <div class="flex-sec">
+                <h2>Flex Section</h2>
+                <p>Flex is best for one-demensional layouts</p>
+                <div class="flex-container">
+                    <div class="flex-box">Flex item 1</div>
+                     <div class="flex-box"> Flex item 2</div>
+                      <div class="flex-box"> Flex item 3</div>
+                </div>
+            </div>
+         </section>
+         <!-- grid section -->
+          <section>
+            <div class="grid-sec">
+                <h2>Grid Section</h2>
+                <p>Grid is best for two demensionals layouts</p>
+                <div class="grid-container">
+                   <div class="grid-box">Grid 1</div>
+                    <div class="grid-box">Grid 2</div>
+                     <div class="grid-box">Grid 3</div>
+                      <div class="grid-box">Grid 4</div>
+                       <div class="grid-box">Grid 5</div>
+                        <div class="grid-box">Grid 6</div>
+                   </div> 
+                </div>
+            </section></div>
+          
+          <!-- calc section -->
+           <section id="calc">
+            <h2>Calc() example </h2>
+            <p>This box uses width: calc(100% -40px)</p>
+            <div class="calc-box">Calc in action</div>
+           </section>
+           <!-- animation section -->
+            <section class="animation-sec">
+            <div class="rotate"></div>
+            <div class="square"></div>
+            </section>
+    
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
